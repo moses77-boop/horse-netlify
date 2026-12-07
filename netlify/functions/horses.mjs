@@ -3,6 +3,10 @@ import { horses } from "../../horse-data.mjs";
 export default async (request) => {
   const url = new URL(request.url);
 
+  const withImage = (horse) =>
+    horse.image ? { ...horse, image: url.origin + horse.image } : horse;
+  return Response.json(withImage(horse), { headers });
+
   const parts = url.pathname.split("/").filter(Boolean);
   const last = parts[2];
 
