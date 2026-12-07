@@ -5,7 +5,6 @@ export default async (request) => {
 
   const withImage = (horse) =>
     horse.image ? { ...horse, image: url.origin + horse.image } : horse;
-  return Response.json(withImage(horse), { headers });
 
   const parts = url.pathname.split("/").filter(Boolean);
   const last = parts[2];
@@ -15,7 +14,7 @@ export default async (request) => {
   if (!last) {
     return Response.json(
       {
-        data: horses,
+        data: horses.map(withImage),
         meta: { total: horses.length },
       },
       { headers },
@@ -24,7 +23,7 @@ export default async (request) => {
 
   if (last === "random") {
     const horse = horses[Math.floor(Math.random() * horses.length)];
-    return Response.json(horse, { headers });
+    return Response.json(withImage(horse), { headers });
   }
 
   const horse = horses.find((h) => h.id === Number(last));
@@ -36,7 +35,7 @@ export default async (request) => {
     );
   }
 
-  return Response.json(horse, { headers });
+  return Response.json(withImage(horse), { headers });
 };
 
 export const config = { path: ["/api/horses", "/api/horses/*"] };
