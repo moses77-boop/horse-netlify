@@ -7,7 +7,7 @@ export const horses = [
     heightHands: 16.1,
     age: 7,
     temperament: "Energetic",
-    image: "http://localhost:3000/images/Mister-mm-horse.jpg",
+    image: "/images/Mister-mm-horse.jpg",
   },
   {
     id: 2,
@@ -17,7 +17,7 @@ export const horses = [
     heightHands: 9.2,
     age: 12,
     temperament: "Cheeky",
-    image: "http://localhost:3000/images/shetland.jpeg",
+    image: "/images/shetland.jpeg",
   },
   {
     id: 3,
@@ -27,7 +27,7 @@ export const horses = [
     heightHands: 14.3,
     age: 9,
     temperament: "Spirited",
-    image: "http://localhost:3000/images/arabian-horse.jpg",
+    image: "/images/arabian-horse.jpg",
   },
   {
     id: 4,
@@ -37,7 +37,7 @@ export const horses = [
     heightHands: 17,
     age: 9.5,
     temperament: "Gentle",
-    image: "http://localhost:3000/images/shire.jpg",
+    image: "/images/shire.jpg",
   },
   {
     id: 5,
@@ -47,6 +47,6 @@ export const horses = [
     heightHands: 14.1,
     age: 15,
     temperament: "Calm",
-    image: "http://localhost:3000/images/welsh-cob.jpg",
+    image: "/images/welsh-cob.jpg",
   },
 ];
