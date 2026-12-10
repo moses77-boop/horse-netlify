@@ -1,0 +1,100 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  background: #080b09;
+  color: #e8eee8;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: clamp(2rem, 8vw, 5.5rem) clamp(1.25rem, 5vw, 3rem);
+  background:
+    radial-gradient(ellipse at 10% 0%, rgb(20 91 55 / 32%), transparent 42rem),
+    radial-gradient(ellipse at 100% 58%, rgb(130 100 24 / 12%), transparent 34rem),
+    #080b09;
+}
+
+h1,
+h2 {
+  max-width: 100%;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+h1 {
+  margin: 0 0 1rem;
+  color: #e2bd5b;
+  font-size: clamp(2.5rem, 9vw, 4.5rem);
+  line-height: 1.05;
+  letter-spacing: -0.045em;
+}
+
+h2 {
+  margin: 3rem 0 1rem;
+  padding-bottom: 0.65rem;
+  border-bottom: 1px solid rgb(226 189 91 / 48%);
+  color: #74c58a;
+  font-size: clamp(1.35rem, 5vw, 1.8rem);
+  line-height: 1.2;
+}
+
+p,
+li {
+  color: #c5d0c7;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+ul {
+  padding-left: 1.4rem;
+}
+
+li + li {
+  margin-top: 0.45rem;
+}
+
+code,
+pre {
+  border: 1px solid rgb(116 197 138 / 24%);
+  border-radius: 0.65rem;
+  background: rgb(16 25 19 / 88%);
+  color: #e2bd5b;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+}
+
+code {
+  padding: 0.12em 0.35em;
+  overflow-wrap: anywhere;
+}
+
+pre {
+  max-width: 100%;
+  margin: 0;
+  padding: clamp(1rem, 4vw, 1.5rem);
+  overflow-x: auto;
+  color: #d7e5d8;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  tab-size: 2;
+}
+
+pre code {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+}
+
+::selection {
+  background: #28643d;
+  color: #fff7dd;
+}
