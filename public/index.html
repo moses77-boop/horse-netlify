@@ -12,10 +12,38 @@
       is enabled.
     </p>
 
+    <h2>Endpoints</h2>
     <ul>
-      <li><a href="/api/horses">/api/horses</a></li>
-      <li><a href="/api/horses/random">/api/horses/random</a></li>
-      <li><a href="/api/horses/1">/api/horses/1</a></li>
+      <li><code>GET /api/horses</code> - all horses</li>
+      <li><code>GET /api/horses/random</code> - one random horse</li>
+      <li><code>GET /api/horses/1</code> - one horse by id</li>
     </ul>
+
+    <h2>Example response</h2>
+    <pre>
+    {
+      "id": 4,
+      "name": "Willow",
+      "breed": "Shire",
+      "color": "Grey",
+      "heightHands": 17,
+      "age": 9.5,
+      "temperament": "Gentle",
+      "image": "/images/shire.jpg",
+    }
+    </pre>
+
+    <h2>Errors</h2>
+    <p>
+      An unknown id returns status 404 with
+      <code>{ "error":{"code": "not_found", "message": "..."}}</code>.
+    </p>
+
+    <h2>Example</h2>
+    <pre>
+     fetch("/api/horses/random")
+     .then((res) => res.json())
+      .then((horse) => console.log(horse));</pre
+    >
   </body>
 </html>
