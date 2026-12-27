@@ -1,38 +1,76 @@
-import { useEffect, useState } from "react";
-import useTheme from "./hooks/useTheme";
-import ThemeToggle from "./components/ThemeToggle";
-import "./styles/layout.css";
+import { useEffect, useState } from 'react'
+import useTheme from './hooks/useTheme.js'
+import useHashRoute from './hooks/useHashRoute.js'
+import { ROUTES } from './routes.js'
+import Sidebar from './components/Sidebar.jsx'
+import ThemeToggle from './components/ThemeToggle.jsx'
+import Home from './pages/Home.jsx'
+import Documentation from './pages/Documentation.jsx'
+import Breeds from './pages/Breeds.jsx'
+import About from './pages/About.jsx'
+import './styles/layout.css'
+
+const PAGES = {
+  home: Home,
+  docs: Documentation,
+  breeds: Breeds,
+  about: About,
+}
 
 export default function App() {
-  const { theme, toggleTheme } = useTheme();
-  const [data, setData] = useState(null);
-  const [error, setError] = useState("");
+  const { theme, toggleTheme } = useTheme()
+  const route = useHashRoute()
+  const [menuOpen, setMenuOpen] = useState(false)
 
+  const Page = PAGES[route]
+  const current = ROUTES.find((item) => item.key === route)
+
+  // Update the browser tab title and jump to the top when the page changes
   useEffect(() => {
-    fetch("/api/horses/random")
-      .then((res) => {
-        if (!res.ok)
-          throw new Error(`Request failed with status ${res.status}`);
-        return res.json();
-      })
-      .then(setData)
-      .catch((err) => setError(err.message));
-  }, []);
+    document.title = route === 'home' ? 'Horse API' : `${current.label} · Horse API`
+    window.scrollTo(0, 0)
+  }, [route, current])
+
+  // Let the Escape key close the mobile menu
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setMenuOpen(false)
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
 
   return (
-    <>
-    <header className="topbar">
-      <span className="brand">Horse API</span>
-      <ThemeToggle theme={theme} onToggle={toggleTheme}/>
-    </header>
-    <main>
-      <h1>Horse API</h1>
-      <p>A free JSON API of horses and horse breeds.</p>
-      {error && <p>Something went wrong: {error}</p>}
-      {!data && !error && <p>Loading...</p>}
-      {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
-    </main>
-    </>
-    
-  );
+    <div className="app-shell">
+      <Sidebar
+        isOpen={menuOpen}
+        onClose={() => setMenuOpen(false)}
+        currentRoute={route}
+        theme={theme}
+        onToggleTheme={toggleTheme}
+      />
+
+      <div className="main-area">
+        <header className="mobile-bar">
+          <button
+            type="button"
+            className="menu-button"
+            onClick={() => setMenuOpen(true)}
+            aria-label="Open menu"
+            aria-expanded={menuOpen}
+            aria-controls="site-sidebar"
+          >
+            <span aria-hidden="true">☰</span>
+          </button>
+          <span className="mobile-brand">Horse API</span>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
+        </header>
+
+        <main className="content">
+          <Page />
+        </main>
+      </div>
+    </div>
+  )
 }
