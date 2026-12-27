@@ -16,7 +16,7 @@
   padding: 1.5rem 1.25rem;
   overflow-y: auto;
   border-right: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-solid);
   transform: translateX(-100%);
   visibility: hidden;
 }
@@ -68,7 +68,7 @@
 }
 
 .logo-hole {
-  fill: var(--surface);
+  fill: var(--surface-solid);
 }
 
 .nav-list {
@@ -127,7 +127,7 @@
   gap: 0.75rem;
   padding: 0.6rem 1rem;
   border-bottom: 1px solid var(--border);
-  background: var(--surface);
+  background: var(--surface-solid);
 }
 
 .mobile-brand {
@@ -172,6 +172,33 @@
 .menu-button:hover {
   background: var(--border);
   transform: scale(1.08);
+}
+
+/* ---------- Buttons ---------- */
+.button {
+  padding: 0.6rem 1.1rem;
+  border: 0;
+  border-radius: 0.6rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.button:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button {
+    transition: filter 0.15s ease;
+  }
 }
 
 /* ---------- Desktop and larger: sidebar always visible ---------- */
