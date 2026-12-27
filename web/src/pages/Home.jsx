@@ -1,26 +1,31 @@
-import { useEffect, useState } from 'react'
+import { useEffect } from 'react'
+import useApiRequest from '../hooks/useApiRequest.js'
+import { endpoints } from '../api/horseApi.js'
 
 export default function Home() {
-  const [data, setData] = useState(null)
-  const [error, setError] = useState('')
+  const { loading, result, error, run } = useApiRequest(endpoints.randomHorse)
 
+  // Temporary: lets you see the full result in the browser console while we build
   useEffect(() => {
-    fetch('/api/horses/random')
-      .then((res) => {
-        if (!res.ok) throw new Error(`Request failed with status ${res.status}`)
-        return res.json()
-      })
-      .then(setData)
-      .catch((err) => setError(err.message))
-  }, [])
+    if (result) console.log(result)
+  }, [result])
 
   return (
     <>
       <h1>Horse API</h1>
       <p>A free JSON API of horses and horse breeds.</p>
-      {error && <p>Something went wrong: {error}</p>}
-      {!data && !error && <p>Loading...</p>}
-      {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
+
+      <button
+        type="button"
+        className="button"
+        onClick={() => run(endpoints.randomHorse)}
+        disabled={loading}
+      >
+        {loading ? 'Loading...' : 'Get another horse'}
+      </button>
+
+      {error && <p role="alert">Something went wrong: {error}</p>}
+      {result && <pre>{JSON.stringify(result.body, null, 2)}</pre>}
     </>
   )
 }
