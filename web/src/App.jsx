@@ -1,6 +1,10 @@
 import { useEffect, useState } from "react";
+import useTheme from "./hooks/useTheme";
+import ThemeToggle from "./components/ThemeToggle";
+import "./styles/layout.css";
 
 export default function App() {
+  const { theme, toggleTheme } = useTheme();
   const [data, setData] = useState(null);
   const [error, setError] = useState("");
 
@@ -16,11 +20,19 @@ export default function App() {
   }, []);
 
   return (
+    <>
+    <header className="topbar">
+      <span className="brand">Horse API</span>
+      <ThemeToggle theme={theme} onToggle={toggleTheme}/>
+    </header>
     <main>
       <h1>Horse API</h1>
+      <p>A free JSON API of horses and horse breeds.</p>
       {error && <p>Something went wrong: {error}</p>}
       {!data && !error && <p>Loading...</p>}
       {data && <pre>{JSON.stringify(data, null, 2)}</pre>}
     </main>
+    </>
+    
   );
 }
