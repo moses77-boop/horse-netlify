@@ -1,4 +1,17 @@
-import { horses } from "../../horse-data.mjs";
+import { breeds } from "../../breed-data.mjs";
+
+// Build the flat list of horses from the horses nested inside each breed.
+// Each horse gets its breed's name back, so the output looks the same as before.
+const horses = breeds
+  .flatMap((breed) =>
+    breed.horses.map(({ id, name, ...rest }) => ({
+      id,
+      name,
+      breed: breed.name,
+      ...rest,
+    })),
+  )
+  .sort((a, b) => a.id - b.id);
 
 export default async (request) => {
   const url = new URL(request.url);
