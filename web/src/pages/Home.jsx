@@ -5,6 +5,7 @@ import EndpointBar from '../components/EndpointBar.jsx'
 import ExampleChips from '../components/ExampleChips.jsx'
 import Spinner from '../components/Spinner.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import ResponsePanel from '../components/ResponsePanel.jsx'
 
 const DEFAULT_ENDPOINT = endpoints.randomHorse
 
@@ -51,7 +52,7 @@ export default function Home() {
                   message={result.body?.error?.message ?? 'No details were given.'}
                 />
               )}
-              <pre>{JSON.stringify(result.body, null, 2)}</pre>
+              <ResponsePanel result={result} />
             </>
           )}
         </div>
