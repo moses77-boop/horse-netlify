@@ -21,9 +21,20 @@ export const breeds = [
       "Polo"
     ],
     "description": "The Thoroughbred is a lean, fast breed developed in England and best known for racing.",
-    "image": null,
+    "image": "/images/Mister-mm-horse.jpg",
     "imageCredit": null,
-    "source": "https://www.amnh.org/explore/ology/zoology/all-about-horses/thoroughbred"
+    "source": "https://www.amnh.org/explore/ology/zoology/all-about-horses/thoroughbred",
+    "horses": [
+      {
+        "id": 1,
+        "name": "Mister Mmmmmm",
+        "color": "Bay",
+        "heightHands": 16.1,
+        "age": 7,
+        "temperament": "Energetic",
+        "image": "/images/Mister-mm-horse.jpg"
+      }
+    ]
   },
   {
     "slug": "shetland-pony",
@@ -47,9 +58,20 @@ export const breeds = [
       "Companion"
     ],
     "description": "The Shetland is a small, hardy pony from the islands off Scotland's north-east coast.",
-    "image": null,
+    "image": "/images/shetland.jpeg",
     "imageCredit": null,
-    "source": "https://www.horseandhound.co.uk/?p=673878"
+    "source": "https://www.horseandhound.co.uk/?p=673878",
+    "horses": [
+      {
+        "id": 2,
+        "name": "Thunder",
+        "color": "Piebald",
+        "heightHands": 9.2,
+        "age": 12,
+        "temperament": "Cheeky",
+        "image": "/images/shetland.jpeg"
+      }
+    ]
   },
   {
     "slug": "arabian",
@@ -71,9 +93,20 @@ export const breeds = [
       "Pleasure riding"
     ],
     "description": "The Arabian is an ancient desert breed recognised for its refined head and stamina.",
-    "image": null,
+    "image": "/images/arabian-horse.jpg",
     "imageCredit": null,
-    "source": "https://www.arabianhorses.org/export/content.export/aha-docs/toolkit/MTK_Promo_Breed_Standard_Flyer.pdf"
+    "source": "https://www.arabianhorses.org/export/content.export/aha-docs/toolkit/MTK_Promo_Breed_Standard_Flyer.pdf",
+    "horses": [
+      {
+        "id": 3,
+        "name": "Mistletoe",
+        "color": "Black",
+        "heightHands": 14.3,
+        "age": 9,
+        "temperament": "Spirited",
+        "image": "/images/arabian-horse.jpg"
+      }
+    ]
   },
   {
     "slug": "shire",
@@ -96,9 +129,20 @@ export const breeds = [
       "Riding"
     ],
     "description": "The Shire is a very large English draught horse with feathered legs.",
-    "image": null,
+    "image": "/images/shire.jpg",
     "imageCredit": null,
-    "source": "https://www.shire-horse.org.uk/breeding-shire-horses"
+    "source": "https://www.shire-horse.org.uk/breeding-shire-horses",
+    "horses": [
+      {
+        "id": 4,
+        "name": "Willow",
+        "color": "Grey",
+        "heightHands": 17,
+        "age": 9.5,
+        "temperament": "Gentle",
+        "image": "/images/shire.jpg"
+      }
+    ]
   },
   {
     "slug": "welsh-cob",
@@ -119,9 +163,20 @@ export const breeds = [
       "Showing"
     ],
     "description": "The Welsh Cob, Section D of the Welsh stud book, is a strong and active breed with pony character.",
-    "image": null,
+    "image": "/images/welsh-cob.jpg",
     "imageCredit": null,
-    "source": "https://wpcs.uk.com/welsh-cob"
+    "source": "https://wpcs.uk.com/welsh-cob",
+    "horses": [
+      {
+        "id": 5,
+        "name": "Walnut",
+        "color": "Chestnut",
+        "heightHands": 14.1,
+        "age": 15,
+        "temperament": "Calm",
+        "image": "/images/welsh-cob.jpg"
+      }
+    ]
   },
   {
     "slug": "clydesdale",
@@ -146,7 +201,8 @@ export const breeds = [
     "description": "The Clydesdale is a Scottish draught horse known for its white markings, feathered legs and active stride.",
     "image": null,
     "imageCredit": null,
-    "source": "https://clydesdalehorsesociety.com/assets/documents/Clydesdale-Horse-Society-Third-Country-Listing-Breeding-Programme-Final.pdf"
+    "source": "https://clydesdalehorsesociety.com/assets/documents/Clydesdale-Horse-Society-Third-Country-Listing-Breeding-Programme-Final.pdf",
+    "horses": []
   },
   {
     "slug": "percheron",
@@ -167,7 +223,8 @@ export const breeds = [
     "description": "The Percheron is a powerful, docile draught horse that originated in the Perche region of France.",
     "image": null,
     "imageCredit": null,
-    "source": "https://percheron.org.uk/427/Characteristics-of-the-British-Percheron-Horse"
+    "source": "https://percheron.org.uk/427/Characteristics-of-the-British-Percheron-Horse",
+    "horses": []
   },
   {
     "slug": "suffolk-punch",
@@ -187,7 +244,8 @@ export const breeds = [
     "description": "The Suffolk Punch is a clean-legged, compact draught horse from East Anglia that is always chestnut.",
     "image": null,
     "imageCredit": null,
-    "source": "https://suffolkhorsesociety.org.uk/?p=67"
+    "source": "https://suffolkhorsesociety.org.uk/?p=67",
+    "horses": []
   },
   {
     "slug": "belgian-draft",
@@ -209,7 +267,8 @@ export const breeds = [
     "description": "The Belgian Draft is a massive, muscular workhorse with its roots in Belgium.",
     "image": null,
     "imageCredit": null,
-    "source": "https://www.amnh.org/explore/ology/zoology/all-about-horses/belgian-draft"
+    "source": "https://www.amnh.org/explore/ology/zoology/all-about-horses/belgian-draft",
+    "horses": []
   },
   {
     "slug": "quarter-horse",
@@ -237,6 +296,7 @@ export const breeds = [
     "description": "The American Quarter Horse is a muscular American breed named for its speed over a quarter mile.",
     "image": null,
     "imageCredit": null,
-    "source": "https://www.petmd.com/horse/breeds/c_hr_american_quarter"
+    "source": "https://www.petmd.com/horse/breeds/c_hr_american_quarter",
+    "horses": []
   }
 ];
