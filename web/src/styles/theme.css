@@ -16,6 +16,10 @@
   --focus: #e2bd5b;
   --danger: #ff9b8a;
   --danger-bg: rgb(255 120 100 / 12%);
+  --tok-key: #74c58a;
+  --tok-string: #e2bd5b;
+  --tok-number: #f0a77a;
+  --tok-literal: #b9a7f5;
 }
 
 :root[data-theme='light'] {
@@ -34,4 +38,8 @@
   --focus: #7a5800;
   --danger: #a32616;
   --danger-bg: #fdeeea;
+  --tok-key: #1f6b3a;
+  --tok-string: #7a5800;
+  --tok-number: #a3430f;
+  --tok-literal: #5b3ea8;
 }
