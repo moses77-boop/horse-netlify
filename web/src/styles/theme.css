@@ -14,6 +14,8 @@
   --on-accent: #08140c;
   --border: rgb(116 197 138 / 24%);
   --focus: #e2bd5b;
+  --danger: #ff9b8a;
+  --danger-bg: rgb(255 120 100 / 12%);
 }
 
 :root[data-theme='light'] {
@@ -30,4 +32,6 @@
   --on-accent: #fffdf6;
   --border: rgb(31 107 58 / 30%);
   --focus: #7a5800;
+  --danger: #a32616;
+  --danger-bg: #fdeeea;
 }
