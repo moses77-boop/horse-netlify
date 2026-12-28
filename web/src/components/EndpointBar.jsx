@@ -1,3 +1,5 @@
+import CopyButton from './CopyButton.jsx'
+
 export default function EndpointBar({ value, onChange, onSubmit, loading }) {
   function handleSubmit(event) {
     event.preventDefault() // stop the browser from reloading the page
@@ -23,6 +25,7 @@ export default function EndpointBar({ value, onChange, onSubmit, loading }) {
         autoComplete="off"
         autoCapitalize="off"
       />
+      <CopyButton text={`${window.location.origin}${value}`} label="Copy" />
       <button type="submit" className="button" disabled={loading}>
         {loading ? 'Fetching...' : 'Fetch!'}
       </button>
