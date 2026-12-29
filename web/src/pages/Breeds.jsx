@@ -4,6 +4,7 @@ import { endpoints } from '../api/horseApi.js'
 import { filterBreeds } from '../utils/filterBreeds.js'
 import BreedCard from '../components/BreedCard.jsx'
 import SelectedBreed from '../components/SelectedBreed.jsx'
+import TypeFilter from '../components/TypeFilter.jsx'
 import Spinner from '../components/Spinner.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import '../styles/breeds.css'
@@ -11,10 +12,12 @@ import '../styles/breeds.css'
 export default function Breeds() {
   const { loading, result, error } = useApiRequest(endpoints.allBreeds)
   const [search, setSearch] = useState('')
+  const [type, setType] = useState('')
   const [selectedSlug, setSelectedSlug] = useState(null)
 
   const breeds = result?.ok ? result.body.data : []
-  const matches = filterBreeds(breeds, search)
+  const types = [...new Set(breeds.map((breed) => breed.type))].sort()
+  const matches = filterBreeds(breeds, search, type)
   const failed = Boolean(error) || result?.ok === false
 
   return (
@@ -31,6 +34,8 @@ export default function Breeds() {
         onChange={(event) => setSearch(event.target.value)}
       />
 
+      {types.length > 0 && <TypeFilter types={types} selected={type} onSelect={setType} />}
+
       {selectedSlug && (
         <SelectedBreed
           key={selectedSlug}
@@ -41,7 +46,7 @@ export default function Breeds() {
 
       {loading && <Spinner label="Fetching breeds..." />}
       {failed && <ErrorMessage message={error || 'The breed list could not be loaded.'} />}
-      {result?.ok && matches.length === 0 && <p>No breeds match “{search}”.</p>}
+      {result?.ok && matches.length === 0 && <p>No breeds match your search.</p>}
 
       <ul className="breed-grid">
         {matches.map((breed) => (
