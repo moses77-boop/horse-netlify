@@ -5,7 +5,7 @@ const STORAGE_KEY = "horse-api-theme";
 function getInitialTheme() {
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
-    if (saved === "light" || saved == "dark") return saved;
+    if (saved === "light" || saved === "dark") return saved;
   } catch {}
   const prefersLight = window.matchMedia(
     "(prefers-color-scheme: light)",
@@ -14,7 +14,7 @@ function getInitialTheme() {
 }
 
 export default function useTheme() {
-  const [theme, setTherme] = useState(getInitialTheme);
+  const [theme, setTheme] = useState(getInitialTheme);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -22,7 +22,7 @@ export default function useTheme() {
 
   function toggleTheme() {
     const next = theme === "dark" ? "light" : "dark";
-    setTherme(next);
+    setTheme(next);
     try {
       localStorage.setItem(STORAGE_KEY, next);
     } catch {}
