@@ -1,8 +1,58 @@
+import { useState } from 'react'
+import useApiRequest from '../hooks/useApiRequest.js'
+import { endpoints } from '../api/horseApi.js'
+import { filterBreeds } from '../utils/filterBreeds.js'
+import BreedCard from '../components/BreedCard.jsx'
+import SelectedBreed from '../components/SelectedBreed.jsx'
+import Spinner from '../components/Spinner.jsx'
+import ErrorMessage from '../components/ErrorMessage.jsx'
+import '../styles/breeds.css'
+
 export default function Breeds() {
+  const { loading, result, error } = useApiRequest(endpoints.allBreeds)
+  const [search, setSearch] = useState('')
+  const [selectedSlug, setSelectedSlug] = useState(null)
+
+  const breeds = result?.ok ? result.body.data : []
+  const matches = filterBreeds(breeds, search)
+  const failed = Boolean(error) || result?.ok === false
+
   return (
     <>
       <h1>Horse Breeds</h1>
-      <p>Browse the breeds in the API here soon.</p>
+      <p>Search by name or country of origin, then pick a breed to see more.</p>
+
+      <input
+        type="search"
+        className="endpoint-input breed-search"
+        aria-label="Search breeds"
+        placeholder="Search breeds"
+        value={search}
+        onChange={(event) => setSearch(event.target.value)}
+      />
+
+      {selectedSlug && (
+        <SelectedBreed
+          key={selectedSlug}
+          slug={selectedSlug}
+          onClose={() => setSelectedSlug(null)}
+        />
+      )}
+
+      {loading && <Spinner label="Fetching breeds..." />}
+      {failed && <ErrorMessage message={error || 'The breed list could not be loaded.'} />}
+      {result?.ok && matches.length === 0 && <p>No breeds match “{search}”.</p>}
+
+      <ul className="breed-grid">
+        {matches.map((breed) => (
+          <BreedCard
+            key={breed.slug}
+            breed={breed}
+            selected={breed.slug === selectedSlug}
+            onPick={setSelectedSlug}
+          />
+        ))}
+      </ul>
     </>
   )
 }
