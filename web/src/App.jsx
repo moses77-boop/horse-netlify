@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import useTheme from './hooks/useTheme.js'
 import useHashRoute from './hooks/useHashRoute.js'
 import { ROUTES } from './routes.js'
@@ -22,6 +22,8 @@ export default function App() {
   const route = useHashRoute()
   const [menuOpen, setMenuOpen] = useState(false)
 
+  const mainRef = useRef(null)
+
   const Page = PAGES[route]
   const current = ROUTES.find((item) => item.key === route)
 
@@ -43,6 +45,10 @@ export default function App() {
 
   return (
     <div className="app-shell">
+      {/* A button, not a link: the address hash is used for page routing */}
+      <button type="button" className="skip-button" onClick={() => mainRef.current.focus()}>
+        Skip to content
+      </button>
       <Sidebar
         isOpen={menuOpen}
         onClose={() => setMenuOpen(false)}
@@ -67,7 +73,7 @@ export default function App() {
           <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </header>
 
-        <main className="content">
+        <main className="content" ref={mainRef} tabIndex={-1}>
           <Page />
         </main>
       </div>
