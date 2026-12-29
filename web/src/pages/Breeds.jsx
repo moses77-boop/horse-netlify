@@ -20,6 +20,12 @@ export default function Breeds() {
   const matches = filterBreeds(breeds, search, type)
   const failed = Boolean(error) || result?.ok === false
 
+  // Return focus to the card, so keyboard users keep their place
+  function closeDetails() {
+    document.getElementById(`breed-${selectedSlug}`)?.focus()
+    setSelectedSlug(null)
+  }
+
   return (
     <>
       <h1>Horse Breeds</h1>
@@ -40,7 +46,7 @@ export default function Breeds() {
         <SelectedBreed
           key={selectedSlug}
           slug={selectedSlug}
-          onClose={() => setSelectedSlug(null)}
+          onClose={closeDetails}
         />
       )}
 
