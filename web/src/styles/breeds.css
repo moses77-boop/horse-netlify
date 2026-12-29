@@ -1,0 +1,71 @@
+.breed-search {
+  width: 100%;
+  margin-bottom: 1.5rem;
+}
+
+.breed-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1.25rem;
+  padding: 0;
+  list-style: none;
+}
+
+.breed-card button {
+  display: grid;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0 0 0.75rem;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 0.75rem;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.breed-card button:hover,
+.breed-card button[aria-pressed='true'] {
+  border-color: var(--accent);
+}
+
+.breed-card img,
+.breed-card .preview-fallback {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.breed-card strong,
+.breed-card button > span:last-child {
+  padding: 0 0.75rem;
+}
+
+.breed-card strong {
+  color: var(--heading);
+}
+
+.breed-card small {
+  display: block;
+  margin-top: 0.35rem;
+  color: var(--text-muted);
+}
+
+.breed-details {
+  margin-bottom: 1.5rem;
+}
+
+.breed-details h2 {
+  margin: 0;
+  font-size: 1.3rem;
+}
+
+.breed-body {
+  padding: 0 1rem 1rem;
+}
+
+.breed-body a {
+  color: var(--accent);
+}
