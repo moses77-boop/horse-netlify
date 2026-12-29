@@ -1,3 +1,5 @@
+import { formatHeight } from '../utils/formatHeight.js'
+
 export default function BreedDetails({ breed, onClose }) {
   return (
     <section className="panel breed-details" aria-label={breed.name}>
@@ -8,12 +10,12 @@ export default function BreedDetails({ breed, onClose }) {
           Close
         </button>
       </div>
+
       <div className="breed-body">
         <p>{breed.description}</p>
-        <p>
-          {breed.type} horse from {breed.origin}, {breed.heightHandsMin} to{' '}
-          {breed.heightHandsMax} hands.
-        </p>
+        <p>Type: {breed.type}</p>
+        <p>Origin: {breed.origin}</p>
+        <p>Height: {formatHeight(breed.heightHandsMin, breed.heightHandsMax)}</p>
         <p>Colours: {breed.colors.join(', ')}</p>
         <p>Uses: {breed.uses.join(', ')}</p>
         {breed.horses.length > 0 && (
