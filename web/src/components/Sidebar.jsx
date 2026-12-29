@@ -35,7 +35,7 @@ export default function Sidebar({ isOpen, onClose, currentRoute, theme, onToggle
 
         <a
           className="sidebar-foot"
-          href="https://github.com/moses77-boop/horse-api"
+          href="https://github.com/moses77-boop/horse-netlify"
           target="_blank"
           rel="noopener noreferrer"
         >
