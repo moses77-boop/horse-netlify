@@ -5,7 +5,7 @@ No API key is needed, and CORS is enabled.
 
 **Try it:** https://horse-netlify.netlify.app/ · **Documentation:** https://horse-netlify.netlify.app/#/docs
 
-![Horse API home page]
+## Horse API home page
 <img width="1772" height="1035" alt="horse-api" src="https://github.com/user-attachments/assets/b0382279-4c8f-4f07-80ab-0e51c24e017c" />
 
 
