@@ -1,4 +1,4 @@
-# # Horse API
+## Horse API
 
 A free JSON API of horses and horse breeds, with a website for exploring it.
 No API key is needed, and CORS is enabled.
@@ -15,7 +15,7 @@ No API key is needed, and CORS is enabled.
 - Breed catalogue with search, type filter and details
 - Light and dark themes, responsive layout and keyboard support
 
-## Quick start
+### Quick start
 
 ```js
 fetch('https://horse-netlify.netlify.app/api/horses/random')
