@@ -1,0 +1,35 @@
+.skip-button {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 40;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface-solid);
+  color: var(--heading);
+  font: inherit;
+  transform: translateY(-200%);
+}
+
+.skip-button:focus {
+  transform: none;
+}
+
+.sidebar-foot:hover,
+.endpoint-actions a:hover,
+.breed-body a:hover {
+  text-decoration-thickness: 2px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .breed-card button {
+    transition:
+      transform 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  .breed-card button:hover {
+    transform: translateY(-3px);
+  }
+}

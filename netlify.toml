@@ -1,3 +1,12 @@
 [build]
-    publish = "public"
+    command = "npm --prefix web install && npm --prefix web run build"
+    publish = "web/dist"
     functions =  "netlify/functions"
+
+[build.environment]
+    NODE_VERSION = "22"
+
+[dev]
+    framework = "#custom"
+    command = "npm --prefix web run dev"
+    targetPort = 5173

@@ -1,0 +1,25 @@
+.endpoint-list {
+  display: grid;
+  gap: 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.endpoint-doc {
+  padding: 1rem;
+}
+
+.endpoint-doc code {
+  overflow-wrap: anywhere;
+  color: var(--heading);
+}
+
+.endpoint-actions {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.endpoint-actions a {
+  color: var(--accent);
+}

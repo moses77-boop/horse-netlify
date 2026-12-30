@@ -1,0 +1,45 @@
+/* Dark theme is the default (your original green and gold look) */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #080b09;
+  --glow-1: rgb(20 91 55 / 32%);
+  --glow-2: rgb(130 100 24 / 12%);
+  --surface: rgb(16 25 19 / 88%);
+  --surface-solid: #101913;
+  --text: #e8eee8;
+  --text-muted: #c5d0c7;
+  --heading: #e2bd5b;
+  --accent: #74c58a;
+  --on-accent: #08140c;
+  --border: rgb(116 197 138 / 24%);
+  --focus: #e2bd5b;
+  --danger: #ff9b8a;
+  --danger-bg: rgb(255 120 100 / 12%);
+  --tok-key: #74c58a;
+  --tok-string: #e2bd5b;
+  --tok-number: #f0a77a;
+  --tok-literal: #b9a7f5;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f6f2e7;
+  --glow-1: rgb(116 197 138 / 26%);
+  --glow-2: rgb(226 189 91 / 24%);
+  --surface: #fffdf6;
+  --surface-solid: #fffdf6;
+  --text: #1b2a20;
+  --text-muted: #445449;
+  --heading: #7a5800;
+  --accent: #1f6b3a;
+  --on-accent: #fffdf6;
+  --border: rgb(31 107 58 / 30%);
+  --focus: #7a5800;
+  --danger: #a32616;
+  --danger-bg: #fdeeea;
+  --tok-key: #1f6b3a;
+  --tok-string: #7a5800;
+  --tok-number: #a3430f;
+  --tok-literal: #5b3ea8;
+}

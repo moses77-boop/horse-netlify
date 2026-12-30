@@ -1,0 +1,9 @@
+.type-filter {
+  margin: 0 0 1.5rem;
+}
+
+.type-filter .chip[aria-pressed='true'] {
+  border-color: var(--accent);
+  background: var(--border);
+  color: var(--heading);
+}
